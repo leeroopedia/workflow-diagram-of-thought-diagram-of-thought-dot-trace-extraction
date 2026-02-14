@@ -1,0 +1,12 @@
+# DoT Trace Extraction — Dependencies
+# Core (standard library only — no external dependencies required)
+# The following are optional for enhanced functionality:
+
+# Testing
+pytest>=7.0
+
+# Optional: YAML config loading
+pyyaml>=6.0
+
+# Optional: Graph visualization rendering
+# graphviz>=0.20

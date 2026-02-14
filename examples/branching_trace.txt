@@ -1,0 +1,75 @@
+<problem>
+What is 15% of 240?
+@node id=1 role=problem
+</problem>
+
+<proposer>
+To find 15% of 240, I'll convert the percentage to a decimal.
+15% = 0.15
+So: 0.15 * 240 = 36.0
+Therefore, 15% of 240 is 36.
+@node id=2 role=proposer
+@edge src=1 dst=2 kind=use
+</proposer>
+
+<critic>
+Let me verify: 0.15 * 240
+= 0.15 * 200 + 0.15 * 40
+= 30 + 6
+= 36
+The calculation is correct.
+@node id=3 role=critic
+@edge src=2 dst=3 kind=critique
+@status target=2 mark=validated
+</critic>
+
+<proposer>
+As an alternative approach, I can break 15% into 10% + 5%.
+10% of 240 = 24
+5% of 240 = 12
+Total = 24 + 12 = 38
+So 15% of 240 is 38.
+@node id=4 role=proposer
+@edge src=1 dst=4 kind=use
+</proposer>
+
+<critic>
+Checking: 10% of 240 = 24 (correct), but 5% of 240 = 0.05 * 240 = 12 (correct).
+24 + 12 = 36, NOT 38. The proposer made an arithmetic error in the final addition.
+The answer should be 36, not 38.
+@node id=5 role=critic
+@edge src=4 dst=5 kind=critique
+@status target=4 mark=invalidated
+</critic>
+
+<proposer>
+Correcting the arithmetic from the alternative approach:
+10% of 240 = 24
+5% of 240 = 12
+24 + 12 = 36
+This matches the first approach's result.
+@node id=6 role=proposer
+@edge src=4 dst=6 kind=refine
+</proposer>
+
+<critic>
+The corrected calculation is now accurate: 24 + 12 = 36.
+This is consistent with Node 2's result.
+@node id=7 role=critic
+@edge src=6 dst=7 kind=critique
+@status target=6 mark=validated
+</critic>
+
+<summarizer>
+Two approaches were used to calculate 15% of 240:
+
+1. Direct decimal multiplication (Node 2, validated): 0.15 * 240 = 36
+2. Decomposition method (Node 4, invalidated due to arithmetic error; refined in Node 6, validated): 10% + 5% = 24 + 12 = 36
+
+Both validated paths converge on the same answer.
+
+**Answer:** 15% of 240 is **36**.
+@node id=8 role=summarizer
+@edge src=2 dst=8 kind=use
+@edge src=6 dst=8 kind=use
+</summarizer>

@@ -1,0 +1,17 @@
+# DoT Trace Extraction — Default Configuration
+# ──────────────────────────────────────────────
+# Override any of these values via CLI flags or by creating a custom YAML file.
+
+# Parser settings
+parser:
+  strict: false          # Raise errors on malformed records (true) or skip them (false)
+
+# Report settings
+report:
+  format: "text"         # Output format: "text", "graphviz", or "json"
+  include_invalidated: true  # Include invalidated branches in the report
+  show_content: false    # Include node text content in the report
+
+# Analysis settings
+analysis:
+  validated_only: false  # If true, path analysis considers only validated nodes
